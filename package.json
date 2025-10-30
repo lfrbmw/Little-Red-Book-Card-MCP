@@ -1,0 +1,62 @@
+{
+  "name": "little-red-book-card-mcp",
+  "version": "1.0.6",
+  "description": "将 Markdown 文档转换为精美的知识卡片，支持多种风格的MCP工具",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "little-red-book-card-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('dist/index.js', '755')\"",
+    "dev": "ts-node src/index.ts",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "test:watch": "jest --watch",
+    "start": "node dist/index.js",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build",
+    "generate:pop-mobile": "node test_image_pop_mobile.js"
+  },
+  "keywords": [
+    "markdown",
+    "cards",
+    "mcp",
+    "little-red-book",
+    "knowledge-cards"
+  ],
+  "author": "Little Red Book Card Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lfrbmw/Little-Red-Book-Card-MCP.git"
+  },
+  "homepage": "https://github.com/lfrbmw/Little-Red-Book-Card-MCP#readme",
+  "bugs": {
+    "url": "https://github.com/lfrbmw/Little-Red-Book-Card-MCP/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.2",
+    "marked": "^9.0.0",
+    "cheerio": "^1.0.0-rc.12",
+    "puppeteer": "^21.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "@types/puppeteer": "^7.0.4",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0",
+    "jest": "^29.5.0"
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "README.md"
+  ]
+}
